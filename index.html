@@ -112,7 +112,10 @@
 
         message.textContent = error
           ? "Login failed: " + error.message
-          : "Login successful.";
+          : "Login successful.";if (!error) {
+  document.querySelector(".login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+}
       });
   </script>
 </body>
