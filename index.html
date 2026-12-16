@@ -165,7 +165,29 @@
   document.querySelector(".login").style.display = "none";
   document.getElementById("dashboard").style.display = "block";
 }
-      });
+      });document.getElementById("patientForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const patientMessage = document.getElementById("patientMessage");
+  patientMessage.textContent = "Saving patient...";
+
+  const { error } = await supabase.from("patients").insert({
+    facility_id: "e796876e-6dfa-49aa-8279-91e04f45433e",
+    patient_number: document.getElementById("patientNumber").value.trim(),
+    first_name: document.getElementById("firstName").value.trim(),
+    last_name: document.getElementById("lastName").value.trim(),
+    date_of_birth: document.getElementById("dob").value || null,
+    sex: document.getElementById("sex").value || null,
+    phone: document.getElementById("phone").value.trim() || null
+  });
+
+  if (error) {
+    patientMessage.textContent = "Error: " + error.message;
+  } else {
+    patientMessage.textContent = "Patient saved successfully!";
+    document.getElementById("patientForm").reset();
+  }
+});
   window.showSection = function(sectionId) {
   document.getElementById("dashboard").style.display = "none";
   document.getElementById("patients").style.display = "none";
