@@ -91,7 +91,20 @@
   <button onclick="showSection('records')">Medical Records</button>
   <button onclick="showSection('staff')">Staff Management</button>
   <button onclick="logout()">Logout</button>
-  </section>
+  </section><section id="patients" style="display:none;">
+  <h2>Patient Registration</h2>
+  <p>Patient registration module coming next.</p>
+</section>
+
+<section id="records" style="display:none;">
+  <h2>Medical Records</h2>
+  <p>Medical records module coming next.</p>
+</section>
+
+<section id="staff" style="display:none;">
+  <h2>Staff Management</h2>
+  <p>Staff management module coming next.</p>
+</section>
 
   <script type="module">
     import { createClient } from
@@ -124,6 +137,22 @@
   document.getElementById("dashboard").style.display = "block";
 }
       });
-  </script>
+  window.showSection = function(sectionId) {
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("patients").style.display = "none";
+  document.getElementById("records").style.display = "none";
+  document.getElementById("staff").style.display = "none";
+
+  document.getElementById(sectionId).style.display = "block";
+};
+
+window.logout = async function() {
+  await supabase.auth.signOut();
+  document.querySelector(".login").style.display = "block";
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("patients").style.display = "none";
+  document.getElementById("records").style.display = "none";
+  document.getElementById("staff").style.display = "none";
+};</script>
 </body>
 </html>
