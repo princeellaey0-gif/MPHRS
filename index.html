@@ -90,7 +90,24 @@
   <button onclick="showSection('patients')">Patient Registration</button>
   <button onclick="showSection('records')">Medical Records</button>
   <button onclick="showSection('staff')">Staff Management</button>
-  <button onclick="logout()">Logout</button></section>
+  <button onclick="logout()">Logout</button></section><section id="patientList" style="display:none;">
+  <h2>Registered Patients</h2>
+
+  <input
+    type="text"
+    id="patientSearch"
+    placeholder="Search by patient number or name"
+  >
+
+  <button onclick="loadPatients()">Search Patients</button>
+
+  <div id="patientListResults">
+    <p>Enter a search or tap Search Patients.</p>
+  </div>
+
+  <button onclick="showSection('patients')">Back to Registration</button>
+  <button onclick="showSection('dashboard')">Back to Dashboard</button>
+  </section>
   <section id="patients" style="display:none;">
   <h2>Patient Registration</h2>
 
@@ -187,7 +204,52 @@
     patientMessage.textContent = "Patient saved successfully!";
     document.getElementById("patientForm").reset();
   }
-});
+})window.loadPatients = async function() {
+  const results = document.getElementById("patientListResults");
+  const search = document.getElementById("patientSearch").value.trim();
+
+  results.textContent = "Loading patients...";
+
+  let query = supabase
+    .from("patients")
+    .select("patient_number, first_name, last_name, sex, phone")
+    .order("created_at", { ascending: false });
+
+  if (search) {
+    query = query.or(
+      `patient_number.ilike.%${search}%,first_name.ilike.%${search}%,last_name.ilike.%${search}%`
+    );
+  }
+
+  const { data, error } = await query;
+
+  if (error) {
+    results.textContent = "Error: " + error.message;
+    return;
+  }
+
+  results.replaceChildren();
+
+  if (!data || data.length === 0) {
+    results.textContent = "No patients found.";
+    return;
+  }
+
+  data.forEach(patient => {
+    const card = document.createElement("div");
+    card.style.border = "1px solid #ccc";
+    card.style.padding = "10px";
+    card.style.margin = "10px 0";
+
+    card.textContent =
+      "Patient Number: " + patient.patient_number +
+      " | Name: " + patient.first_name + " " + patient.last_name +
+      " | Sex: " + (patient.sex || "Not provided") +
+      " | Phone: " + (patient.phone || "Not provided");
+
+    results.appendChild(card);
+  });
+};
   window.showSection = function(sectionId) {
   document.getElementById("dashboard").style.display = "none";
   document.getElementById("patients").style.display = "none";
