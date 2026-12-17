@@ -222,6 +222,39 @@
     patientMessage.textContent = "Patient saved successfully!";
     document.getElementById("patientForm").reset();
   }
+});document.getElementById("recordForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById("recordMessage");
+  message.textContent = "Saving medical record...";
+
+  const patientNumber = document.getElementById("recordPatientNumber").value.trim();
+
+  const { data: patient, error: patientError } = await supabase
+    .from("patients")
+    .select("id")
+    .eq("patient_number", patientNumber)
+    .eq("facility_id", "e796876e-6dfa-49aa-8279-91e04f45433e")
+    .maybeSingle();
+
+  if (patientError || !patient) {
+    message.textContent = "Patient not found. Check the patient number.";
+    return;
+  }
+
+  const { error } = await supabase.from("medical_encounters").insert({
+    facility_id: "e796876e-6dfa-49aa-8279-91e04f45433e",
+    patient_id: patient.id,
+    visit_at: document.getElementById("visitDate").value,
+    clinical_notes: document.getElementById("clinicalNotes").value.trim()
+  });
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+  } else {
+    message.textContent = "Medical record saved successfully!";
+    document.getElementById("recordForm").reset();
+  }
 });
       window.loadPatients = async function() {
   const results = document.getElementById("patientListResults");
