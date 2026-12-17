@@ -204,7 +204,8 @@
     patientMessage.textContent = "Patient saved successfully!";
     document.getElementById("patientForm").reset();
   }
-})window.loadPatients = async function() {
+});
+      window.loadPatients = async function() {
   const results = document.getElementById("patientListResults");
   const search = document.getElementById("patientSearch").value.trim();
 
