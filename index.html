@@ -145,7 +145,24 @@
 
 <section id="records" style="display:none;">
   <h2>Medical Records</h2>
-  <p>Medical records module coming next.</p>
+  <form id="recordForm">
+
+  <label>Patient Number</label>
+  <input id="recordPatientNumber" type="text" required>
+
+  <label>Visit Date</label>
+  <input id="visitDate" type="date" required>
+
+  <label>Clinical Notes</label>
+  <textarea id="clinicalNotes" rows="5" required></textarea>
+
+  <button type="submit">Save Medical Record</button>
+
+</form>
+
+<p id="recordMessage"></p>
+
+<button onclick="showSection('dashboard')">Back to Dashboard</button>
 </section>
 
 <section id="staff" style="display:none;">
