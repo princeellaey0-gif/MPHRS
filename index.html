@@ -163,6 +163,21 @@
 <p id="recordMessage"></p>
 
 <button onclick="showSection('dashboard')">Back to Dashboard</button>
+<hr>
+
+<h3>Patient Medical History</h3>
+
+<label>Enter Patient Number</label>
+<input
+  id="historyPatientNumber"
+  type="text"
+  placeholder="Enter patient number"
+>
+
+<button onclick="loadMedicalHistory()">View Previous Visits</button>
+<div id="medicalHistoryResults">
+  <p>Search for a patient to view previous visits.</p>
+</div>
 </section>
 
 <section id="staff" style="display:none;">
