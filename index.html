@@ -406,7 +406,7 @@ document.getElementById("staffForm").addEventListener("submit", async function(e
   message.textContent = "Registering staff...";
   console.log("Staff form started");
   
-  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  const { data: { user }, error: userError } = await supabase.auth.getUser()
 console.log("Login check completed");
   
   if (userError || !user) {
