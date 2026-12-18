@@ -413,9 +413,22 @@ console.log("Login check completed");
     message.textContent = "Please log in first.";
     return;
   }
+message.textContent = "Checking database connection...";
 
-  const { error } = await supabase
+const { error } = await Promise.race([
+  supabase
     .from("staff_profiles")
+    .insert([{
+      facility_id: FACILITY_ID,
+      full_name: document.getElementById("staffName").value.trim(),
+      email: document.getElementById("staffEmail").value.trim(),
+      role: document.getElementById("staffRole").value
+    }]),
+  new Promise((_, reject) =>
+    setTimeout(() => reject(new Error("Database request timed out")), 10000)
+  )
+]).catch(error => ({ error }));
+
     .insert([{
       facility_id: FACILITY_ID,
       full_name: document.getElementById("staffName").value.trim(),
