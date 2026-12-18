@@ -399,7 +399,37 @@
   document.getElementById(sectionId).style.display = "block";
 };
 
-window.logout = async function() {
+document.getElementById("staffForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("staffMessage");
+  message.textContent = "Registering staff...";
+
+  const { data: { user }, error: userError } = await supabase.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  const { error } = await supabase
+    .from("staff_profiles")
+    .insert([{
+      facility_id: FACILITY_ID,
+      full_name: document.getElementById("staffName").value.trim(),
+      email: document.getElementById("staffEmail").value.trim(),
+      role: document.getElementById("staffRole").value
+    }]);
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+    return;
+  }
+
+  message.textContent = "Staff profile registered successfully.";
+  document.getElementById("staffForm").reset();
+});
+    window.logout = async function() {
   await supabase.auth.signOut();
   document.querySelector(".login").style.display = "block";
   document.getElementById("dashboard").style.display = "none";
