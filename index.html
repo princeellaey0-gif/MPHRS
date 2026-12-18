@@ -182,7 +182,29 @@
 
 <section id="staff" style="display:none;">
   <h2>Staff Management</h2>
-  <p>Staff management module coming next.</p>
+  <form id="staffForm">
+  <label>Staff Full Name</label>
+  <input id="staffName" type="text" required>
+
+  <label>Email Address</label>
+  <input id="staffEmail" type="email" required>
+
+  <label>Role</label>
+  <select id="staffRole" required>
+    <option value="">Select Role</option>
+    <option value="admin">Admin</option>
+    <option value="doctor">Doctor</option>
+    <option value="clinical_officer">Clinical Officer</option>
+    <option value="nurse">Nurse</option>
+    <option value="receptionist">Receptionist</option>
+    <option value="lab_technician">Lab Technician</option>
+    <option value="pharmacist">Pharmacist</option>
+  </select>
+
+  <button type="submit">Register Staff</button>
+</form>
+
+<p id="staffMessage"></p>
 </section>
 
   <script type="module">
