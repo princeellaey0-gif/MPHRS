@@ -404,9 +404,11 @@ document.getElementById("staffForm").addEventListener("submit", async function(e
 
   const message = document.getElementById("staffMessage");
   message.textContent = "Registering staff...";
-
+  console.log("Staff form started");
+  
   const { data: { user }, error: userError } = await supabase.auth.getUser();
-
+console.log("Login check completed");
+  
   if (userError || !user) {
     message.textContent = "Please log in first.";
     return;
