@@ -317,6 +317,56 @@
     results.appendChild(card);
   });
 };
+    window.loadMedicalHistory = async function() {
+  const patientNumber = document.getElementById("historyPatientNumber").value.trim();
+  const results = document.getElementById("medicalHistoryResults");
+
+  if (!patientNumber) {
+    results.textContent = "Please enter a patient number.";
+    return;
+  }
+
+  results.textContent = "Loading medical history...";
+
+  const { data: patient, error: patientError } = await supabase
+    .from("patients")
+    .select("id")
+    .eq("patient_number", patientNumber)
+    .eq("facility_id", "e796876e-6dfa-49aa-8279-91e04f45433e")
+    .maybeSingle();
+
+  if (patientError || !patient) {
+    results.textContent = "Patient not found.";
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from("medical_encounters")
+    .select("visit_at, clinical_notes")
+    .eq("patient_id", patient.id)
+    .eq("facility_id", "e796876e-6dfa-49aa-8279-91e04f45433e")
+    .order("visit_at", { ascending: false });
+
+  if (error) {
+    results.textContent = "Error: " + error.message;
+    return;
+  }
+
+  results.replaceChildren();
+
+  if (!data || data.length === 0) {
+    results.textContent = "No previous visits found.";
+    return;
+  }
+
+  data.forEach(visit => {
+    const item = document.createElement("p");
+    item.textContent =
+      "Visit date: " + new Date(visit.visit_at).toLocaleDateString() +
+      " | Notes: " + (visit.clinical_notes || "No notes");
+    results.appendChild(item);
+  });
+};
   window.showSection = function(sectionId) {
   document.getElementById("dashboard").style.display = "none";
   document.getElementById("patients").style.display = "none";
