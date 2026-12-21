@@ -434,54 +434,7 @@ if (staffForm) {
   document.getElementById(sectionId).style.display = "block";
 };
 
-const staffForm = document.getElementById("staffForm");
-if (staffForm) {
-  staffForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
 
-  const message = document.getElementById("staffMessage");
-  message.textContent = "Registering staff...";
-  console.log("Staff form started");
-  
-  const { data: { user }, error: userError } = await supabase.auth.getUser()
-console.log("Login check completed");
-  
-  if (userError || !user) {
-    message.textContent = "Please log in first.";
-    return;
-  }
-message.textContent = "Checking database connection...";
-
-const { error } = await Promise.race([
-  supabase
-    .from("staff_profiles")
-    .insert([{
-      facility_id: FACILITY_ID,
-      full_name: document.getElementById("staffName").value.trim(),
-      email: document.getElementById("staffEmail").value.trim(),
-      role: document.getElementById("staffRole").value
-    }]),
-  new Promise((_, reject) =>
-    setTimeout(() => reject(new Error("Database request timed out")), 10000)
-  )
-]).catch(error => ({ error }));
-
-    .insert([{
-      facility_id: FACILITY_ID,
-      full_name: document.getElementById("staffName").value.trim(),
-      email: document.getElementById("staffEmail").value.trim(),
-      role: document.getElementById("staffRole").value
-      });
-}
-
-  if (error) {
-    message.textContent = "Error: " + error.message;
-    return;
-  }
-
-  message.textContent = "Staff profile registered successfully.";
-  document.getElementById("staffForm").reset();
-});
     window.logout = async function() {
   await supabase.auth.signOut();
   document.querySelector(".login").style.display = "block";
