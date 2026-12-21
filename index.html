@@ -433,7 +433,9 @@ document.getElementById("staffForm").addEventListener("submit", async (event) =>
   document.getElementById(sectionId).style.display = "block";
 };
 
-document.getElementById("staffForm").addEventListener("submit", async function(event) {
+const staffForm = document.getElementById("staffForm");
+if (staffForm) {
+  staffForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const message = document.getElementById("staffMessage");
@@ -468,7 +470,8 @@ const { error } = await Promise.race([
       full_name: document.getElementById("staffName").value.trim(),
       email: document.getElementById("staffEmail").value.trim(),
       role: document.getElementById("staffRole").value
-    }]);
+      });
+}
 
   if (error) {
     message.textContent = "Error: " + error.message;
