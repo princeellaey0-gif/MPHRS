@@ -220,6 +220,38 @@ Restore working MPHRS version.
       SUPABASE_ANON_KEY
     );
 
+document.getElementById("staffForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById("staffMessage");
+  message.textContent = "Registering staff...";
+
+  const { data: { user }, error: userError } =
+    await supabase.auth.getUser();
+
+  if (userError || !user) {
+    message.textContent = "Please log in first.";
+    return;
+  }
+
+  const { error } = await supabase
+    .from("staff_profiles")
+    .insert([{
+      facility_id: "e796876e-6dfa-49aa-8279-91e04f45433e",
+      full_name: document.getElementById("staffName").value.trim(),
+      email: document.getElementById("staffEmail").value.trim(),
+      role: document.getElementById("staffRole").value
+    }]);
+
+  if (error) {
+    message.textContent = "Error: " + error.message;
+    return;
+  }
+
+  message.textContent = "Staff profile registered successfully.";
+  document.getElementById("staffForm").reset();
+});
+
     document.getElementById("loginForm")
       .addEventListener("submit", async (event) => {
         event.preventDefault();
