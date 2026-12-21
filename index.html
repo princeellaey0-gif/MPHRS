@@ -218,8 +218,9 @@
       SUPABASE_URL,
       SUPABASE_ANON_KEY
     );
-
-document.getElementById("staffForm").addEventListener("submit", async (event) => {
+const staffForm = document.getElementById("staffForm");
+if (staffForm) {
+  staffForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const message = document.getElementById("staffMessage");
@@ -249,7 +250,8 @@ document.getElementById("staffForm").addEventListener("submit", async (event) =>
 
   message.textContent = "Staff profile registered successfully.";
   document.getElementById("staffForm").reset();
-});
+  });
+}
 
     document.getElementById("loginForm")
       .addEventListener("submit", async (event) => {
