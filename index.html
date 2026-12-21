@@ -263,7 +263,8 @@ document.getElementById("staffForm").addEventListener("submit", async (event) =>
           email: document.getElementById("email").value.trim(),
           password: document.getElementById("password").value
         });
-
+        alert(error ? error.message : "Supabase sign-in succeeded");
+        
         message.textContent = error
           ? "Login failed: " + error.message
           : "Login successful.";if (!error) {
