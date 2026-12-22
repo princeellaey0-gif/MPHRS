@@ -205,6 +205,17 @@
 </form>
 
 <p id="staffMessage"></p>
+  <hr>
+
+<h3>Registered Staff Directory</h3>
+
+<button type="button" onclick="loadStaff()">
+  View Registered Staff
+</button>
+
+<div id="staffList">
+  <p>Tap the button to view registered staff.</p>
+</div>
 </section>
 
   <script type="module">
@@ -422,6 +433,44 @@ if (staffForm) {
       "Visit date: " + new Date(visit.visit_at).toLocaleDateString() +
       " | Notes: " + (visit.clinical_notes || "No notes");
     results.appendChild(item);
+  });
+};
+    window.loadStaff = async function() {
+  const staffList = document.getElementById("staffList");
+
+  staffList.textContent = "Loading staff members...";
+
+  const { data, error } = await supabase
+    .from("staff_profiles")
+    .select("full_name, email, role, created_at")
+    .eq("facility_id", "e796876e-6dfa-49aa-8279-91e04f45433e")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    staffList.textContent = "Error: " + error.message;
+    return;
+  }
+
+  staffList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    staffList.textContent = "No staff members registered yet.";
+    return;
+  }
+
+  data.forEach(staff => {
+    const item = document.createElement("div");
+
+    item.style.border = "1px solid #ccc";
+    item.style.padding = "10px";
+    item.style.margin = "10px 0";
+
+    item.textContent =
+      "Name: " + staff.full_name +
+      " | Email: " + staff.email +
+      " | Role: " + staff.role;
+
+    staffList.appendChild(item);
   });
 };
   window.showSection = function(sectionId) {
