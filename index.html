@@ -442,7 +442,7 @@ if (staffForm) {
 
   const { data, error } = await supabase
     .from("staff_profiles")
-    .select("full_name, email, role, created_at")
+    .select("id, full_name, email, role, is_active, created_at")
     .eq("facility_id", "e796876e-6dfa-49aa-8279-91e04f45433e")
     .order("created_at", { ascending: false });
 
@@ -468,7 +468,8 @@ if (staffForm) {
     item.textContent =
       "Name: " + staff.full_name +
       " | Email: " + staff.email +
-      " | Role: " + staff.role;
+      " | Role: " + staff.role +
+" | Status: " + (staff.is_active ? "Active" : "Inactive");;
 
     staffList.appendChild(item);
   });
