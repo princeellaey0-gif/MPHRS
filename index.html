@@ -459,20 +459,50 @@ if (staffForm) {
   }
 
   data.forEach(staff => {
-    const item = document.createElement("div");
+  const item = document.createElement("div");
 
-    item.style.border = "1px solid #ccc";
-    item.style.padding = "10px";
-    item.style.margin = "10px 0";
+  item.style.border = "1px solid #ccc";
+  item.style.padding = "12px";
+  item.style.margin = "10px 0";
 
-    item.textContent =
-      "Name: " + staff.full_name +
-      " | Email: " + staff.email +
-      " | Role: " + staff.role +
-" | Status: " + (staff.is_active ? "Active" : "Inactive");;
+  const details = document.createElement("p");
 
-    staffList.appendChild(item);
-  });
+  details.textContent =
+    "Name: " + staff.full_name +
+    " | Email: " + staff.email +
+    " | Role: " + staff.role +
+    " | Status: " + (staff.is_active ? "Active" : "Inactive");
+
+  item.appendChild(details);
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.textContent = staff.is_active
+    ? "Deactivate Staff"
+    : "Activate Staff";
+
+  button.onclick = async function() {
+    button.disabled = true;
+
+    const { error } = await supabase
+      .from("staff_profiles")
+      .update({ is_active: !staff.is_active })
+      .eq("id", staff.id)
+      .eq("facility_id", "e796876e-6dfa-49aa-8279-91e04f45433e");
+
+    if (error) {
+      alert("Update failed: " + error.message);
+      button.disabled = false;
+      return;
+    }
+
+    await window.loadStaff();
+  };
+
+  item.appendChild(button);
+  staffList.appendChild(item);
+});
 };
   window.showSection = function(sectionId) {
   document.getElementById("dashboard").style.display = "none";
